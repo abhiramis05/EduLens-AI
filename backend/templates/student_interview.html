@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Interview Prep – EduLens</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body{
+      margin:0; min-height:100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display:flex; align-items:center; justify-content:center;
+      color:#111827;
+    }
+    .wrap{ width:100%; max-width:1000px; padding:24px; }
+    .header{
+      background:#fff; border-radius:18px; padding:18px 20px;
+      display:flex; align-items:center; justify-content:space-between;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      margin-bottom:16px;
+    }
+    .title{ margin:0; font-size:22px; font-weight:800; }
+    .meta{ color:#6b7280; font-size:13px; margin-top:4px; line-height:1.4; }
+    .btn{ border:none; border-radius:12px; padding:10px 14px; font-weight:800; cursor:pointer; }
+    .btn-logout{ background:#ef4444; color:#fff; }
+    .btn-back{ background:#111827; color:#fff; margin-right:10px; }
+    .card{
+      background:#fff; border-radius:18px; padding:18px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+    }
+    .btn-primary{ background:#6366f1; color:#fff; }
+    .tabs{ display:flex; gap:10px; margin-top:16px; }
+    .tab{
+      padding:10px 12px; border-radius:12px;
+      font-weight:900; cursor:pointer;
+      border:1px solid #e5e7eb;
+      background:#f9fafb;
+    }
+    .tab.active{ background:#111827; color:#fff; border-color:#111827; }
+    .list{
+      margin-top:12px;
+      background:#f9fafb; border:1px solid #e5e7eb; border-radius:14px;
+      padding:14px;
+      min-height:120px;
+      white-space:pre-wrap;
+    }
+    .item{ margin:10px 0; font-weight:800; }
+    .ans{ margin-top:6px; font-weight:700; color:#374151; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <div class="title">AI – Prep for Interview</div>
+        <div class="meta">role: <b>{{ role }}</b> · user: <b>{{ user_id }}</b></div>
+      </div>
+      <div>
+        <button class="btn btn-back" onclick="window.location.href='/dashboard'">Back</button>
+        <button class="btn btn-logout" onclick="window.location.href='/logout'">Logout</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div style="font-weight:900; font-size:16px;">Generate 10 interview questions (personal → slightly technical)</div>
+        <button class="btn btn-primary" id="genBtn">Generate questions</button>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" id="tabQ">Questions</div>
+        <div class="tab" id="tabA">Answers</div>
+      </div>
+
+      <div class="list" id="out">Click “Generate questions”.</div>
+    </div>
+  </div>
+
+<script>
+  const tabQ = document.getElementById('tabQ');
+  const tabA = document.getElementById('tabA');
+  const out = document.getElementById('out');
+  const btn = document.getElementById('genBtn');
+
+  let qs = [];
+  let ans = [];
+
+  function render(which){
+    out.innerHTML = "";
+    if (which === 'q'){
+      qs.forEach((q, i) => {
+        const d = document.createElement('div');
+        d.className = "item";
+        d.textContent = (i+1) + ". " + q;
+        out.appendChild(d);
+      });
+      if (!qs.length) out.textContent = "No questions yet.";
+    } else {
+      ans.forEach((a, i) => {
+        const wrap = document.createElement('div');
+        wrap.className = "item";
+        wrap.textContent = (i+1) + ".";
+        const d = document.createElement('div');
+        d.className = "ans";
+        d.textContent = a;
+        wrap.appendChild(d);
+        out.appendChild(wrap);
+      });
+      if (!ans.length) out.textContent = "No answers yet.";
+    }
+  }
+
+  function show(which){
+    tabQ.classList.toggle('active', which === 'q');
+    tabA.classList.toggle('active', which === 'a');
+    render(which);
+  }
+
+  tabQ.addEventListener('click', () => show('q'));
+  tabA.addEventListener('click', () => show('a'));
+
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    btn.textContent = "Generating...";
+    out.textContent = "Generating...";
+    try {
+      const res = await fetch('/api/interview-prep', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({})
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed');
+
+      qs = data.questions || [];
+      ans = data.answers || [];
+      show('q');
+    } catch (e) {
+      qs = ["Error: " + e.message];
+      ans = [];
+      show('q');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Generate questions";
+    }
+  });
+</script>
+</body>
+</html>

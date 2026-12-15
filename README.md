@@ -1,2 +1,1 @@
-# EduLens-AI
-AI-powered Academic Analytics Platform
+# College Insights App

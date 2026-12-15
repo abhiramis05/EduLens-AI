@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard – EduLens</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex; align-items: center; justify-content: center;
+      color: #111827;
+    }
+    .wrap { width: 100%; max-width: 1000px; padding: 24px; }
+    .header {
+      background: white; border-radius: 18px; padding: 18px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      margin-bottom: 16px;
+    }
+    .title { margin: 0; font-size: 22px; font-weight: 800; }
+    .meta { color: #6b7280; font-size: 13px; margin-top: 4px; line-height: 1.4; }
+    .btn { border: none; border-radius: 12px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+    .btn-logout { background: #ef4444; color: white; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .tile { background: white; border-radius: 18px; padding: 18px; box-shadow: 0 14px 30px rgba(0,0,0,0.12); }
+    .tile h3 { margin: 0 0 8px; font-size: 14px; color: #6b7280; font-weight: 800; }
+    .tile .value { font-size: 26px; font-weight: 900; color: #111827; }
+    .tile .sub { margin-top: 8px; color: #6b7280; font-size: 13px; line-height: 1.3; }
+    .ai { display: grid; gap: 10px; }
+    .ai a {
+      display: block; text-decoration: none;
+      background: #6366f1; color: white;
+      padding: 12px 14px; border-radius: 14px;
+      font-weight: 800; text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <div class="title">EduLens Dashboard</div>
+        <div class="meta">
+          role: <b>{{ role }}</b> · user: <b>{{ user_id }}</b>
+
+          {% if role == 'teacher' and teacher_profile and teacher_profile.teacher_name and teacher_profile.teacher_name != '—' %}
+            · teacher: <b>{{ teacher_profile.teacher_name }}</b>
+          {% endif %}
+
+          {% if role in ['student','parent'] and linked_student_id %}
+            · student: <b>{{ student_profile.student_name }}</b>
+            {% if role == 'student' %}
+              · email: <b>{{ student_profile.email_id }}</b>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+      <button class="btn btn-logout" onclick="window.location.href='/logout'">Logout</button>
+    </div>
+
+    <div class="grid">
+
+      {% if role in ['student','parent'] %}
+        <div class="tile"><h3>Attendance %</h3><div class="value">{{ tiles.attendance_pct }}</div><div class="sub">Average attendance across subjects.</div></div>
+        <div class="tile"><h3>Average SGPA</h3><div class="value">{{ tiles.avg_sgpa }}</div><div class="sub">Average SGPA across semesters.</div></div>
+        <div class="tile"><h3>Risk Status</h3><div class="value">{{ tiles.risk_status }}</div><div class="sub">Based on SGPA and attendance.</div></div>
+        <div class="tile"><h3>Best Performing Subject</h3><div class="value">{{ tiles.best_subject }}</div><div class="sub">Highest average marks (out of 100).</div></div>
+        <div class="tile"><h3>Worst Performing Subject</h3><div class="value">{{ tiles.worst_subject }}</div><div class="sub">Lowest average marks (out of 100).</div></div>
+
+        <div class="tile">
+          <h3>AI Actions</h3>
+          <div class="ai">
+            <a href="/chat?mode=ask">AI – Ask academic questions</a>
+            {% if role == 'student' %}
+              <a href="/chat?mode=interview">AI – Prep for Interview</a>
+              <a href="/chat?mode=study">AI – Study along</a>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if role == 'parent' %}
+          <div class="tile"><h3>Attendance Warning</h3><div class="value">{{ tiles.attendance_warning }}</div><div class="sub">Alerts for low attendance.</div></div>
+          <div class="tile"><h3>Next PTA Meeting</h3><div class="value">{{ pta_meeting_date }}</div><div class="sub">Planned meeting date.</div></div>
+        {% endif %}
+
+      {% elif role == 'teacher' %}
+        <div class="tile"><h3>Classes Handled</h3><div class="value">{{ tiles.classes_handled }}</div><div class="sub">Subjects assigned to you.</div></div>
+        <div class="tile"><h3>Avg Attendance (My Students)</h3><div class="value">{{ tiles.avg_attendance_my_students }}</div><div class="sub">Student attendance in your subjects.</div></div>
+        <div class="tile"><h3>Avg SGPA (My Students)</h3><div class="value">{{ tiles.avg_sgpa_my_students }}</div><div class="sub">Overall student performance.</div></div>
+        <div class="tile"><h3>Students Needing Attention</h3><div class="value">{{ tiles.needs_attention_count }}</div><div class="sub">Based on SGPA/attendance.</div></div>
+        <div class="tile"><h3>My Attendance</h3><div class="value">{{ tiles.my_attendance_pct }}</div><div class="sub">Your attendance for the term.</div></div>
+
+        <div class="tile">
+          <h3>AI Actions</h3>
+          <div class="ai">
+            <a href="/chat?mode=ask">AI – Ask academic questions</a>
+            <a href="/chat?mode=test">AI – Create tests</a>
+          </div>
+        </div>
+
+      {% elif role == 'management' %}
+        <div class="tile"><h3>Underperforming Students</h3><div class="value">{{ tiles.underperforming_students_count }}</div><div class="sub">Students needing support.</div></div>
+        <div class="tile"><h3>Underperforming Subjects</h3><div class="value">{{ tiles.underperforming_subjects_count }}</div><div class="sub">Subjects with low outcomes.</div></div>
+        <div class="tile"><h3>Attendance Risk</h3><div class="value">{{ tiles.attendance_risk_pct }}</div><div class="sub">Students below attendance threshold.</div></div>
+        <div class="tile"><h3>Teachers Needing Attention</h3><div class="value">{{ tiles.teachers_needing_attention_count }}</div><div class="sub">Based on student outcomes.</div></div>
+        <div class="tile"><h3>Teacher Attendance</h3><div class="value">{{ tiles.teacher_attendance_pct }}</div><div class="sub">Average teacher attendance.</div></div>
+
+        <div class="tile">
+          <h3>AI Actions</h3>
+          <div class="ai">
+            <a href="/chat?mode=ask">AI – Ask academic questions</a>
+          </div>
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login – EduLens</title>
+
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body {
+            margin: 0; min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex; align-items: center; justify-content: center;
+            color: #1f2937;
+        }
+        .card {
+            background: white; border-radius: 18px;
+            padding: 28px 32px 32px;
+            width: 100%; max-width: 440px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .top-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .back-btn {
+            background: #e5e7eb; color: #374151;
+            padding: 8px 14px; border-radius: 10px;
+            font-size: 14px; font-weight: 600;
+            cursor: pointer; border: none;
+        }
+        .title { margin: 0; font-size: 20px; font-weight: 700; cursor: pointer; color: #1f2937; }
+        .title:hover { text-decoration: underline; }
+        .nav-spacer { width: 70px; }
+        .subtitle { text-align: center; color: #6b7280; font-size: 14px; margin-bottom: 10px; }
+        .role-pill {
+            display: inline-block; margin: 0 auto 18px;
+            background: #eef2ff; color: #3730a3;
+            padding: 6px 10px; border-radius: 999px;
+            font-size: 13px; font-weight: 700;
+        }
+        label { font-size: 14px; font-weight: 600; }
+        input {
+            width: 100%; padding: 12px;
+            border-radius: 12px; border: 1px solid #d1d5db;
+            margin-top: 6px; font-size: 15px;
+        }
+        .login-btn {
+            margin-top: 18px; width: 100%;
+            background: #6366f1; color: white;
+            border: none; border-radius: 12px;
+            padding: 14px; font-size: 16px;
+            font-weight: 600; cursor: pointer;
+        }
+        .login-btn:hover { opacity: 0.95; }
+        .error {
+            margin-top: 12px;
+            background: #fee2e2; color: #991b1b;
+            padding: 10px 12px; border-radius: 12px;
+            font-size: 14px;
+        }
+        .links {
+            margin-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .links a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .links a:hover { text-decoration: underline; }
+        .register-hint {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #374151;
+            text-align: center;
+        }
+        .register-hint a { color: #4f46e5; text-decoration: none; font-weight: 700; }
+        .register-hint a:hover { text-decoration: underline; }
+    </style>
+
+    <script>
+        function supportPopup() {
+            alert("Please contact the support team at +91-7591929856");
+            return false;
+        }
+    </script>
+</head>
+
+<body>
+<div class="card">
+
+    <div class="top-nav">
+        <button class="back-btn" onclick="window.location.href='/'">← Back</button>
+        <h2 class="title" onclick="window.location.href='/'">EduLens</h2>
+        <div class="nav-spacer"></div>
+    </div>
+
+    <div class="subtitle">Login to continue</div>
+
+    <div style="text-align:center;">
+        <span class="role-pill">{{ role }}</span>
+    </div>
+
+    <form method="post">
+        <input type="hidden" name="role" value="{{ role }}">
+
+        <label>User ID</label>
+        <input type="text" name="user_id" required>
+
+        <br><br>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit" class="login-btn">Login →</button>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <div class="links">
+            <a href="#" onclick="return supportPopup();">Forgot password?</a>
+            <a href="#" onclick="return supportPopup();">Forgot userid?</a>
+        </div>
+
+        {% if role|lower in ["student"] %}
+        <div class="register-hint">
+            Are you a new student?
+            <a href="{{ url_for('register_student_page') }}">Click here to register</a>
+        </div>
+        {% endif %}
+    </form>
+
+</div>
+</body>
+</html>

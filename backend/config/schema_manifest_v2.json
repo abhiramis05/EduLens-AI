@@ -1,0 +1,1809 @@
+{
+  "version": "v2",
+  "database": "education_analytics (PostgreSQL)",
+  "last_updated": "2026-02-23",
+  "tables": {
+    "activities": {
+      "description": "Master data for activities",
+      "row_grain": "One row per record",
+      "columns": {
+        "activity_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "activity_name": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Activity name"
+        },
+        "activity_type": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Activity type"
+        }
+      }
+    },
+    "assignment_submissions": {
+      "description": "Assignment submission records",
+      "row_grain": "One row per assignment submission (student+subject+assignment_number)",
+      "columns": {
+        "assignment_submission_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "student_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to students.student_id"
+        },
+        "subject_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to subjects.subject_id"
+        },
+        "college_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to colleges.college_id"
+        },
+        "course_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to courses.course_id"
+        },
+        "semester": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Dimension key"
+        },
+        "assignment_number": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Assignment number"
+        },
+        "due_date": {
+          "type": "date",
+          "nullable": false,
+          "description": "Due date"
+        },
+        "submitted_on": {
+          "type": "date",
+          "nullable": false,
+          "description": "Submitted on"
+        },
+        "is_late": {
+          "type": "boolean",
+          "nullable": true,
+          "description": "Is late"
+        },
+        "marks": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "Marks obtained (raw score)"
+        },
+        "academic_year": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Dimension key"
+        }
+      }
+    },
+    "attendance": {
+      "description": "Monthly attendance percentage per student",
+      "row_grain": "One row per student per month per semester/year",
+      "columns": {
+        "attendance_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "student_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to students.student_id"
+        },
+        "subject_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to subjects.subject_id"
+        },
+        "semester": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Dimension key"
+        },
+        "attendance_percentage": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "Attendance percentage"
+        }
+      }
+    },
+    "college_courses": {
+      "description": "Data for college_courses",
+      "row_grain": "One row per college_courses record",
+      "columns": {
+        "college_course_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "college_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to colleges.college_id"
+        },
+        "course_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to courses.course_id"
+        },
+        "academic_year": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Dimension key"
+        },
+        "sanctioned_strength": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Sanctioned strength"
+        }
+      }
+    },
+    "colleges": {
+      "description": "Master data for colleges",
+      "row_grain": "One row per college",
+      "columns": {
+        "college_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "college_name": {
+          "type": "character varying",
+          "nullable": false,
+          "description": "College name"
+        },
+        "email_id": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Identifier"
+        },
+        "state_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to states.state_id"
+        },
+        "university_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to universities.university_id"
+        },
+        "college_type": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "College type"
+        },
+        "year_established": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Year established"
+        },
+        "naac_grade": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Naac grade"
+        },
+        "students_count": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Students count"
+        },
+        "teachers_count": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Teachers count"
+        },
+        "has_hostel": {
+          "type": "boolean",
+          "nullable": true,
+          "description": "Has hostel"
+        },
+        "is_affiliated": {
+          "type": "boolean",
+          "nullable": true,
+          "description": "Is affiliated"
+        }
+      }
+    },
+    "courses": {
+      "description": "Master data for courses",
+      "row_grain": "One row per course",
+      "columns": {
+        "course_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "course_name": {
+          "type": "character varying",
+          "nullable": false,
+          "description": "Course name"
+        },
+        "degree_type": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Degree type"
+        },
+        "duration_years": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Duration years"
+        },
+        "university_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to universities.university_id"
+        },
+        "state_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to states.state_id"
+        },
+        "intake_capacity": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Intake capacity"
+        }
+      }
+    },
+    "departments": {
+      "description": "Master data for departments",
+      "row_grain": "One row per departments record",
+      "columns": {
+        "department_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "department_name": {
+          "type": "character varying",
+          "nullable": false,
+          "description": "Department name"
+        },
+        "college_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to colleges.college_id"
+        },
+        "state_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to states.state_id"
+        },
+        "hod_teacher_id": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Foreign key to teachers.teacher_id"
+        }
+      }
+    },
+    "hostels": {
+      "description": "Master data for hostels",
+      "row_grain": "One row per hostels record",
+      "columns": {
+        "hostel_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "hostel_name": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Hostel name"
+        },
+        "college_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to colleges.college_id"
+        },
+        "hostel_type": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Hostel type"
+        },
+        "capacity": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Capacity"
+        },
+        "distance_from_college_km": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "Distance from college km"
+        }
+      }
+    },
+    "intended_vs_received_internal_marks": {
+      "description": "View/table comparing calculated intended internal marks vs teacher-awarded internal marks",
+      "row_grain": "One row per student per subject per semester/year with intended vs received internal marks",
+      "columns": {
+        "student_id": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Identifier"
+        },
+        "subject_id": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Identifier"
+        },
+        "college_id": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Identifier"
+        },
+        "course_id": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Identifier"
+        },
+        "academic_year": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Dimension key"
+        },
+        "semester": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Dimension key"
+        },
+        "intended_mark": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "Numeric measure"
+        },
+        "received_mark": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "Numeric measure"
+        },
+        "delta": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "Numeric measure"
+        },
+        "remarks": {
+          "type": "text",
+          "nullable": true,
+          "description": "Remarks"
+        }
+      }
+    },
+    "internal_exam_results": {
+      "description": "Exam/assessment results records",
+      "row_grain": "One row per internal exam result (student+subject+exam_number)",
+      "columns": {
+        "internal_exam_result_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "student_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to students.student_id"
+        },
+        "subject_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to subjects.subject_id"
+        },
+        "college_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to colleges.college_id"
+        },
+        "course_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to courses.course_id"
+        },
+        "semester": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Dimension key"
+        },
+        "exam_number": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Exam number"
+        },
+        "marks": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "Marks obtained (raw score)"
+        },
+        "exam_date": {
+          "type": "date",
+          "nullable": true,
+          "description": "Exam date"
+        },
+        "academic_year": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Dimension key"
+        }
+      }
+    },
+    "internal_marks": {
+      "description": "Derived/aggregated marks tables",
+      "row_grain": "One row per internal_marks record",
+      "columns": {
+        "internal_marks_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "student_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to students.student_id"
+        },
+        "subject_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to subjects.subject_id"
+        },
+        "college_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to colleges.college_id"
+        },
+        "course_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to courses.course_id"
+        },
+        "semester": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Dimension key"
+        },
+        "internal_marks": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "Teacher-awarded internal marks component"
+        },
+        "remarks": {
+          "type": "text",
+          "nullable": true,
+          "description": "Remarks"
+        },
+        "academic_year": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Dimension key"
+        }
+      }
+    },
+    "marks": {
+      "description": "Derived/aggregated marks tables",
+      "row_grain": "One row per marks record",
+      "columns": {
+        "marks_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "student_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to students.student_id"
+        },
+        "subject_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to subjects.subject_id"
+        },
+        "college_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Identifier"
+        },
+        "course_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Identifier"
+        },
+        "semester": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Dimension key"
+        },
+        "internal_marks": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "Teacher-awarded internal marks component"
+        },
+        "external_marks": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "External marks"
+        },
+        "total_marks": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "Total marks"
+        },
+        "grade": {
+          "type": "character",
+          "nullable": true,
+          "description": "Grade"
+        },
+        "academic_year": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Dimension key"
+        }
+      }
+    },
+    "model_exam_results": {
+      "description": "Exam/assessment results records",
+      "row_grain": "One row per model exam result (student+subject+model_number)",
+      "columns": {
+        "model_exam_result_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "student_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to students.student_id"
+        },
+        "subject_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to subjects.subject_id"
+        },
+        "college_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to colleges.college_id"
+        },
+        "course_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to courses.course_id"
+        },
+        "semester": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Dimension key"
+        },
+        "model_number": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Model number"
+        },
+        "marks": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "Marks obtained (raw score)"
+        },
+        "exam_date": {
+          "type": "date",
+          "nullable": true,
+          "description": "Exam date"
+        },
+        "academic_year": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Dimension key"
+        }
+      }
+    },
+    "sgpa": {
+      "description": "Semester grade point average per student",
+      "row_grain": "One row per student per semester per academic_year",
+      "columns": {
+        "sgpa_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "student_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to students.student_id"
+        },
+        "college_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to colleges.college_id"
+        },
+        "course_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to courses.course_id"
+        },
+        "semester": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Dimension key"
+        },
+        "sgpa": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "Numeric measure"
+        },
+        "academic_year": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Dimension key"
+        }
+      }
+    },
+    "states": {
+      "description": "Master data for states",
+      "row_grain": "One row per states record",
+      "columns": {
+        "state_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "state_name": {
+          "type": "character varying",
+          "nullable": false,
+          "description": "State name"
+        },
+        "country": {
+          "type": "character varying",
+          "nullable": false,
+          "description": "Country"
+        },
+        "created_at": {
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "description": "Created at"
+        }
+      }
+    },
+    "student_accommodation": {
+      "description": "Student-related mapping/records",
+      "row_grain": "One row per student_accommodation record",
+      "columns": {
+        "student_accommodation_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "student_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to students.student_id"
+        },
+        "accommodation_type": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Accommodation type"
+        },
+        "hostel_id": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Foreign key to hostels.hostel_id"
+        },
+        "commute_time_minutes": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Commute time minutes"
+        }
+      }
+    },
+    "student_activities": {
+      "description": "Student-related mapping/records",
+      "row_grain": "One row per record",
+      "columns": {
+        "student_activity_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "student_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to students.student_id"
+        },
+        "activity_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to activities.activity_id"
+        },
+        "participation_level": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Participation level"
+        },
+        "hours_per_week": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Hours per week"
+        }
+      }
+    },
+    "student_subject_total_marks": {
+      "description": "Student-related mapping/records",
+      "row_grain": "One row per student per subject per semester per academic_year",
+      "columns": {
+        "student_id": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Identifier"
+        },
+        "subject_id": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Identifier"
+        },
+        "academic_year": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Dimension key"
+        },
+        "semester": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Dimension key"
+        },
+        "internal_30": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "Teacher-awarded internal marks component"
+        },
+        "university_70": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "Numeric measure"
+        },
+        "total_marks_100": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "Numeric measure"
+        }
+      }
+    },
+    "student_subjects": {
+      "description": "Student-related mapping/records",
+      "row_grain": "One row per student-subject enrollment (per semester/year/course/college)",
+      "columns": {
+        "student_subject_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "student_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to students.student_id"
+        },
+        "subject_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to subjects.subject_id"
+        },
+        "college_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to colleges.college_id"
+        },
+        "course_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to courses.course_id"
+        },
+        "semester": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Dimension key"
+        },
+        "academic_year": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Dimension key"
+        }
+      }
+    },
+    "students": {
+      "description": "Master data for students",
+      "row_grain": "One row per student",
+      "columns": {
+        "student_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "student_name": {
+          "type": "character varying",
+          "nullable": false,
+          "description": "Student name"
+        },
+        "email_id": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Identifier"
+        },
+        "gender": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Gender"
+        },
+        "admission_year": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Admission year"
+        },
+        "current_semester": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Current semester"
+        },
+        "course_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to courses.course_id"
+        },
+        "college_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to colleges.college_id"
+        },
+        "state_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to states.state_id"
+        },
+        "status": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Status"
+        }
+      }
+    },
+    "subjects": {
+      "description": "Master data for subjects",
+      "row_grain": "One row per subject",
+      "columns": {
+        "subject_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "subject_code": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Subject code"
+        },
+        "subject_name": {
+          "type": "character varying",
+          "nullable": false,
+          "description": "Subject name"
+        },
+        "semester": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Dimension key"
+        },
+        "credits": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Credits"
+        },
+        "course_type": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Course type"
+        },
+        "course_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to courses.course_id"
+        },
+        "university_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to universities.university_id"
+        }
+      }
+    },
+    "teacher_subjects": {
+      "description": "Teacher-to-subject assignment by semester/year/college/course",
+      "row_grain": "One row per teacher-subject assignment (per college/course/semester/academic_year)",
+      "columns": {
+        "teacher_subject_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "teacher_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to teachers.teacher_id"
+        },
+        "subject_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to subjects.subject_id"
+        },
+        "college_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to colleges.college_id"
+        },
+        "course_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to courses.course_id"
+        },
+        "academic_year": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Dimension key"
+        },
+        "semester": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Dimension key"
+        }
+      }
+    },
+    "teachers": {
+      "description": "Master data for teachers",
+      "row_grain": "One row per teacher",
+      "columns": {
+        "teacher_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "teacher_name": {
+          "type": "character varying",
+          "nullable": false,
+          "description": "Teacher name"
+        },
+        "age": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Age"
+        },
+        "qualification": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Qualification"
+        },
+        "experience_years": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Experience years"
+        },
+        "designation": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Designation"
+        },
+        "employment_type": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Employment type"
+        },
+        "primary_specialization": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Primary specialization"
+        },
+        "secondary_specialization": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Secondary specialization"
+        },
+        "tertiary_specialization": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Tertiary specialization"
+        },
+        "department_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to departments.department_id"
+        },
+        "college_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to colleges.college_id"
+        },
+        "is_hod": {
+          "type": "boolean",
+          "nullable": true,
+          "description": "Is hod"
+        }
+      }
+    },
+    "trusted_sql_embeddings": {
+      "description": "Data for trusted_sql_embeddings",
+      "row_grain": "One row per record",
+      "columns": {
+        "trusted_sql_id": {
+          "type": "text",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "embedding": {
+          "type": "jsonb",
+          "nullable": true,
+          "description": "Embedding"
+        },
+        "embedding_text": {
+          "type": "text",
+          "nullable": false,
+          "description": "Embedding text"
+        },
+        "created_at": {
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "description": "Created at"
+        }
+      }
+    },
+    "trusted_sql_registry": {
+      "description": "Data for trusted_sql_registry",
+      "row_grain": "One row per record",
+      "columns": {
+        "trusted_sql_id": {
+          "type": "text",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "name": {
+          "type": "text",
+          "nullable": false,
+          "description": "Name"
+        },
+        "description": {
+          "type": "text",
+          "nullable": false,
+          "description": "Description"
+        },
+        "business_question": {
+          "type": "text",
+          "nullable": false,
+          "description": "Business question"
+        },
+        "input_parameters": {
+          "type": "jsonb",
+          "nullable": true,
+          "description": "Input parameters"
+        },
+        "output_columns": {
+          "type": "jsonb",
+          "nullable": true,
+          "description": "Output columns"
+        },
+        "sql_text": {
+          "type": "text",
+          "nullable": false,
+          "description": "Sql text"
+        },
+        "version": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Version"
+        },
+        "is_active": {
+          "type": "boolean",
+          "nullable": true,
+          "description": "Is active"
+        },
+        "created_by": {
+          "type": "text",
+          "nullable": true,
+          "description": "Created by"
+        },
+        "reviewed_by": {
+          "type": "text",
+          "nullable": true,
+          "description": "Reviewed by"
+        },
+        "created_at": {
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "description": "Created at"
+        }
+      }
+    },
+    "universities": {
+      "description": "Data for universities",
+      "row_grain": "One row per record",
+      "columns": {
+        "university_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "university_name": {
+          "type": "character varying",
+          "nullable": false,
+          "description": "University name"
+        },
+        "state_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to states.state_id"
+        },
+        "year_established": {
+          "type": "integer",
+          "nullable": true,
+          "description": "Year established"
+        },
+        "university_type": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "University type"
+        },
+        "website": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Website"
+        }
+      }
+    },
+    "university_exam_results": {
+      "description": "Exam/assessment results records",
+      "row_grain": "One row per university exam result (student+subject+exam_month)",
+      "columns": {
+        "university_exam_result_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Primary key"
+        },
+        "student_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to students.student_id"
+        },
+        "subject_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to subjects.subject_id"
+        },
+        "college_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to colleges.college_id"
+        },
+        "course_id": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Foreign key to courses.course_id"
+        },
+        "semester": {
+          "type": "integer",
+          "nullable": false,
+          "description": "Dimension key"
+        },
+        "marks": {
+          "type": "numeric",
+          "nullable": true,
+          "description": "Marks obtained (raw score)"
+        },
+        "exam_month": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Exam month"
+        },
+        "academic_year": {
+          "type": "character varying",
+          "nullable": true,
+          "description": "Dimension key"
+        }
+      }
+    }
+  },
+  "relationships": [
+    {
+      "from_table": "assignment_submissions",
+      "from_column": "college_id",
+      "to_table": "colleges",
+      "to_column": "college_id",
+      "type": "many-to-one",
+      "description": "assignment_submissions.college_id references colleges.college_id"
+    },
+		{
+		"from_table": "student_subject_total_marks",
+		"from_column": "subject_id",
+		"to_table": "subjects",
+		"to_column": "subject_id",
+		"type": "many-to-one",
+		"description": "student_subject_total_marks.subject_id references subjects.subject_id"
+		},
+		{
+		"from_table": "student_subject_total_marks",
+		"from_column": "student_id",
+		"to_table": "students",
+		"to_column": "student_id",
+		"type": "many-to-one",
+		"description": "student_subject_total_marks.student_id references students.student_id"
+		},    
+    {
+      "from_table": "assignment_submissions",
+      "from_column": "course_id",
+      "to_table": "courses",
+      "to_column": "course_id",
+      "type": "many-to-one",
+      "description": "assignment_submissions.course_id references courses.course_id"
+    },
+    {
+      "from_table": "assignment_submissions",
+      "from_column": "student_id",
+      "to_table": "students",
+      "to_column": "student_id",
+      "type": "many-to-one",
+      "description": "assignment_submissions.student_id references students.student_id"
+    },
+    {
+      "from_table": "assignment_submissions",
+      "from_column": "subject_id",
+      "to_table": "subjects",
+      "to_column": "subject_id",
+      "type": "many-to-one",
+      "description": "assignment_submissions.subject_id references subjects.subject_id"
+    },
+    {
+      "from_table": "attendance",
+      "from_column": "student_id",
+      "to_table": "students",
+      "to_column": "student_id",
+      "type": "many-to-one",
+      "description": "attendance.student_id references students.student_id"
+    },
+    {
+      "from_table": "attendance",
+      "from_column": "subject_id",
+      "to_table": "subjects",
+      "to_column": "subject_id",
+      "type": "many-to-one",
+      "description": "attendance.subject_id references subjects.subject_id"
+    },
+    {
+      "from_table": "college_courses",
+      "from_column": "college_id",
+      "to_table": "colleges",
+      "to_column": "college_id",
+      "type": "many-to-one",
+      "description": "college_courses.college_id references colleges.college_id"
+    },
+    {
+      "from_table": "college_courses",
+      "from_column": "course_id",
+      "to_table": "courses",
+      "to_column": "course_id",
+      "type": "many-to-one",
+      "description": "college_courses.course_id references courses.course_id"
+    },
+    {
+      "from_table": "colleges",
+      "from_column": "state_id",
+      "to_table": "states",
+      "to_column": "state_id",
+      "type": "many-to-one",
+      "description": "colleges.state_id references states.state_id"
+    },
+    {
+      "from_table": "colleges",
+      "from_column": "university_id",
+      "to_table": "universities",
+      "to_column": "university_id",
+      "type": "many-to-one",
+      "description": "colleges.university_id references universities.university_id"
+    },
+    {
+      "from_table": "courses",
+      "from_column": "state_id",
+      "to_table": "states",
+      "to_column": "state_id",
+      "type": "many-to-one",
+      "description": "courses.state_id references states.state_id"
+    },
+    {
+      "from_table": "courses",
+      "from_column": "university_id",
+      "to_table": "universities",
+      "to_column": "university_id",
+      "type": "many-to-one",
+      "description": "courses.university_id references universities.university_id"
+    },
+    {
+      "from_table": "departments",
+      "from_column": "college_id",
+      "to_table": "colleges",
+      "to_column": "college_id",
+      "type": "many-to-one",
+      "description": "departments.college_id references colleges.college_id"
+    },
+    {
+      "from_table": "departments",
+      "from_column": "hod_teacher_id",
+      "to_table": "teachers",
+      "to_column": "teacher_id",
+      "type": "many-to-one",
+      "description": "departments.hod_teacher_id references teachers.teacher_id"
+    },
+    {
+      "from_table": "departments",
+      "from_column": "state_id",
+      "to_table": "states",
+      "to_column": "state_id",
+      "type": "many-to-one",
+      "description": "departments.state_id references states.state_id"
+    },
+    {
+      "from_table": "hostels",
+      "from_column": "college_id",
+      "to_table": "colleges",
+      "to_column": "college_id",
+      "type": "many-to-one",
+      "description": "hostels.college_id references colleges.college_id"
+    },
+    {
+      "from_table": "internal_exam_results",
+      "from_column": "college_id",
+      "to_table": "colleges",
+      "to_column": "college_id",
+      "type": "many-to-one",
+      "description": "internal_exam_results.college_id references colleges.college_id"
+    },
+    {
+      "from_table": "internal_exam_results",
+      "from_column": "course_id",
+      "to_table": "courses",
+      "to_column": "course_id",
+      "type": "many-to-one",
+      "description": "internal_exam_results.course_id references courses.course_id"
+    },
+    {
+      "from_table": "internal_exam_results",
+      "from_column": "student_id",
+      "to_table": "students",
+      "to_column": "student_id",
+      "type": "many-to-one",
+      "description": "internal_exam_results.student_id references students.student_id"
+    },
+    {
+      "from_table": "internal_exam_results",
+      "from_column": "subject_id",
+      "to_table": "subjects",
+      "to_column": "subject_id",
+      "type": "many-to-one",
+      "description": "internal_exam_results.subject_id references subjects.subject_id"
+    },
+    {
+      "from_table": "internal_marks",
+      "from_column": "college_id",
+      "to_table": "colleges",
+      "to_column": "college_id",
+      "type": "many-to-one",
+      "description": "internal_marks.college_id references colleges.college_id"
+    },
+    {
+      "from_table": "internal_marks",
+      "from_column": "course_id",
+      "to_table": "courses",
+      "to_column": "course_id",
+      "type": "many-to-one",
+      "description": "internal_marks.course_id references courses.course_id"
+    },
+    {
+      "from_table": "internal_marks",
+      "from_column": "student_id",
+      "to_table": "students",
+      "to_column": "student_id",
+      "type": "many-to-one",
+      "description": "internal_marks.student_id references students.student_id"
+    },
+    {
+      "from_table": "internal_marks",
+      "from_column": "subject_id",
+      "to_table": "subjects",
+      "to_column": "subject_id",
+      "type": "many-to-one",
+      "description": "internal_marks.subject_id references subjects.subject_id"
+    },
+    {
+      "from_table": "marks",
+      "from_column": "student_id",
+      "to_table": "students",
+      "to_column": "student_id",
+      "type": "many-to-one",
+      "description": "marks.student_id references students.student_id"
+    },
+    {
+      "from_table": "marks",
+      "from_column": "subject_id",
+      "to_table": "subjects",
+      "to_column": "subject_id",
+      "type": "many-to-one",
+      "description": "marks.subject_id references subjects.subject_id"
+    },
+    {
+      "from_table": "model_exam_results",
+      "from_column": "college_id",
+      "to_table": "colleges",
+      "to_column": "college_id",
+      "type": "many-to-one",
+      "description": "model_exam_results.college_id references colleges.college_id"
+    },
+    {
+      "from_table": "model_exam_results",
+      "from_column": "course_id",
+      "to_table": "courses",
+      "to_column": "course_id",
+      "type": "many-to-one",
+      "description": "model_exam_results.course_id references courses.course_id"
+    },
+    {
+      "from_table": "model_exam_results",
+      "from_column": "student_id",
+      "to_table": "students",
+      "to_column": "student_id",
+      "type": "many-to-one",
+      "description": "model_exam_results.student_id references students.student_id"
+    },
+    {
+      "from_table": "model_exam_results",
+      "from_column": "subject_id",
+      "to_table": "subjects",
+      "to_column": "subject_id",
+      "type": "many-to-one",
+      "description": "model_exam_results.subject_id references subjects.subject_id"
+    },
+    {
+      "from_table": "sgpa",
+      "from_column": "college_id",
+      "to_table": "colleges",
+      "to_column": "college_id",
+      "type": "many-to-one",
+      "description": "sgpa.college_id references colleges.college_id"
+    },
+    {
+      "from_table": "sgpa",
+      "from_column": "course_id",
+      "to_table": "courses",
+      "to_column": "course_id",
+      "type": "many-to-one",
+      "description": "sgpa.course_id references courses.course_id"
+    },
+    {
+      "from_table": "sgpa",
+      "from_column": "student_id",
+      "to_table": "students",
+      "to_column": "student_id",
+      "type": "many-to-one",
+      "description": "sgpa.student_id references students.student_id"
+    },
+    {
+      "from_table": "student_accommodation",
+      "from_column": "hostel_id",
+      "to_table": "hostels",
+      "to_column": "hostel_id",
+      "type": "many-to-one",
+      "description": "student_accommodation.hostel_id references hostels.hostel_id"
+    },
+    {
+      "from_table": "student_accommodation",
+      "from_column": "student_id",
+      "to_table": "students",
+      "to_column": "student_id",
+      "type": "many-to-one",
+      "description": "student_accommodation.student_id references students.student_id"
+    },
+    {
+      "from_table": "student_activities",
+      "from_column": "activity_id",
+      "to_table": "activities",
+      "to_column": "activity_id",
+      "type": "many-to-one",
+      "description": "student_activities.activity_id references activities.activity_id"
+    },
+    {
+      "from_table": "student_activities",
+      "from_column": "student_id",
+      "to_table": "students",
+      "to_column": "student_id",
+      "type": "many-to-one",
+      "description": "student_activities.student_id references students.student_id"
+    },
+    {
+      "from_table": "student_subjects",
+      "from_column": "college_id",
+      "to_table": "colleges",
+      "to_column": "college_id",
+      "type": "many-to-one",
+      "description": "student_subjects.college_id references colleges.college_id"
+    },
+    {
+      "from_table": "student_subjects",
+      "from_column": "course_id",
+      "to_table": "courses",
+      "to_column": "course_id",
+      "type": "many-to-one",
+      "description": "student_subjects.course_id references courses.course_id"
+    },
+    {
+      "from_table": "student_subjects",
+      "from_column": "student_id",
+      "to_table": "students",
+      "to_column": "student_id",
+      "type": "many-to-one",
+      "description": "student_subjects.student_id references students.student_id"
+    },
+    {
+      "from_table": "student_subjects",
+      "from_column": "subject_id",
+      "to_table": "subjects",
+      "to_column": "subject_id",
+      "type": "many-to-one",
+      "description": "student_subjects.subject_id references subjects.subject_id"
+    },
+    {
+      "from_table": "students",
+      "from_column": "college_id",
+      "to_table": "colleges",
+      "to_column": "college_id",
+      "type": "many-to-one",
+      "description": "students.college_id references colleges.college_id"
+    },
+    {
+      "from_table": "students",
+      "from_column": "course_id",
+      "to_table": "courses",
+      "to_column": "course_id",
+      "type": "many-to-one",
+      "description": "students.course_id references courses.course_id"
+    },
+    {
+      "from_table": "students",
+      "from_column": "state_id",
+      "to_table": "states",
+      "to_column": "state_id",
+      "type": "many-to-one",
+      "description": "students.state_id references states.state_id"
+    },
+    {
+      "from_table": "subjects",
+      "from_column": "course_id",
+      "to_table": "courses",
+      "to_column": "course_id",
+      "type": "many-to-one",
+      "description": "subjects.course_id references courses.course_id"
+    },
+    {
+      "from_table": "subjects",
+      "from_column": "university_id",
+      "to_table": "universities",
+      "to_column": "university_id",
+      "type": "many-to-one",
+      "description": "subjects.university_id references universities.university_id"
+    },
+    {
+      "from_table": "teacher_subjects",
+      "from_column": "college_id",
+      "to_table": "colleges",
+      "to_column": "college_id",
+      "type": "many-to-one",
+      "description": "teacher_subjects.college_id references colleges.college_id"
+    },
+    {
+      "from_table": "teacher_subjects",
+      "from_column": "course_id",
+      "to_table": "courses",
+      "to_column": "course_id",
+      "type": "many-to-one",
+      "description": "teacher_subjects.course_id references courses.course_id"
+    },
+    {
+      "from_table": "teacher_subjects",
+      "from_column": "subject_id",
+      "to_table": "subjects",
+      "to_column": "subject_id",
+      "type": "many-to-one",
+      "description": "teacher_subjects.subject_id references subjects.subject_id"
+    },
+    {
+      "from_table": "teacher_subjects",
+      "from_column": "teacher_id",
+      "to_table": "teachers",
+      "to_column": "teacher_id",
+      "type": "many-to-one",
+      "description": "teacher_subjects.teacher_id references teachers.teacher_id"
+    },
+    {
+      "from_table": "teachers",
+      "from_column": "college_id",
+      "to_table": "colleges",
+      "to_column": "college_id",
+      "type": "many-to-one",
+      "description": "teachers.college_id references colleges.college_id"
+    },
+    {
+      "from_table": "teachers",
+      "from_column": "department_id",
+      "to_table": "departments",
+      "to_column": "department_id",
+      "type": "many-to-one",
+      "description": "teachers.department_id references departments.department_id"
+    },
+    {
+      "from_table": "trusted_sql_embeddings",
+      "from_column": "trusted_sql_id",
+      "to_table": "trusted_sql_registry",
+      "to_column": "trusted_sql_id",
+      "type": "many-to-one",
+      "description": "trusted_sql_embeddings.trusted_sql_id references trusted_sql_registry.trusted_sql_id"
+    },
+    {
+      "from_table": "universities",
+      "from_column": "state_id",
+      "to_table": "states",
+      "to_column": "state_id",
+      "type": "many-to-one",
+      "description": "universities.state_id references states.state_id"
+    },
+    {
+      "from_table": "university_exam_results",
+      "from_column": "college_id",
+      "to_table": "colleges",
+      "to_column": "college_id",
+      "type": "many-to-one",
+      "description": "university_exam_results.college_id references colleges.college_id"
+    },
+    {
+      "from_table": "university_exam_results",
+      "from_column": "course_id",
+      "to_table": "courses",
+      "to_column": "course_id",
+      "type": "many-to-one",
+      "description": "university_exam_results.course_id references courses.course_id"
+    },
+    {
+      "from_table": "university_exam_results",
+      "from_column": "student_id",
+      "to_table": "students",
+      "to_column": "student_id",
+      "type": "many-to-one",
+      "description": "university_exam_results.student_id references students.student_id"
+    },
+    {
+      "from_table": "university_exam_results",
+      "from_column": "subject_id",
+      "to_table": "subjects",
+      "to_column": "subject_id",
+      "type": "many-to-one",
+      "description": "university_exam_results.subject_id references subjects.subject_id"
+    },
+    {
+      "from_table": "intended_vs_received_internal_marks",
+      "from_column": "student_id",
+      "to_table": "students",
+      "to_column": "student_id",
+      "type": "many-to-one",
+      "description": "intended_vs_received_internal_marks.student_id references students.student_id"
+    },
+    {
+      "from_table": "intended_vs_received_internal_marks",
+      "from_column": "subject_id",
+      "to_table": "subjects",
+      "to_column": "subject_id",
+      "type": "many-to-one",
+      "description": "intended_vs_received_internal_marks.subject_id references subjects.subject_id"
+    },
+    {
+      "from_table": "intended_vs_received_internal_marks",
+      "from_column": "college_id",
+      "to_table": "colleges",
+      "to_column": "college_id",
+      "type": "many-to-one",
+      "description": "intended_vs_received_internal_marks.college_id references colleges.college_id"
+    },
+    {
+      "from_table": "intended_vs_received_internal_marks",
+      "from_column": "course_id",
+      "to_table": "courses",
+      "to_column": "course_id",
+      "type": "many-to-one",
+      "description": "intended_vs_received_internal_marks.course_id references courses.course_id"
+    }
+  ],
+  "metrics": {
+    "intended_internal_30": {
+      "description": "Calculated intended internal marks out of 30 based on (assignments, internal tests, model exams). Each category contributes up to 10.",
+      "formula": "ROUND((avg_assignment/30*10)+(avg_internal_test/40*10)+(avg_model/70*10),2)",
+      "allowed_tables": [
+        "assignment_submissions",
+        "internal_exam_results",
+        "model_exam_results"
+      ],
+      "output_type": "numeric",
+      "aggregation_level": "student-subject-semester-academic_year"
+    },
+    "internal_delta": {
+      "description": "Teacher-awarded internal_30 minus intended_internal_30",
+      "formula": "received_internal_30 - intended_internal_30",
+      "allowed_tables": [
+        "student_subject_total_marks",
+        "assignment_submissions",
+        "internal_exam_results",
+        "model_exam_results",
+        "intended_vs_received_internal_marks"
+      ],
+      "output_type": "numeric",
+      "aggregation_level": "student-subject-semester-academic_year"
+    }
+  },
+  "semantic_rules": [
+    {
+      "id": "SR-001",
+      "rule": "All queries must be PostgreSQL SELECT-only. No INSERT/UPDATE/DELETE/DDL. No multiple statements.",
+      "applies_to": [
+        "*"
+      ],
+      "severity": "error"
+    },
+    {
+      "id": "SR-002",
+      "rule": "All generated SQL must be executable: must include FROM; no undefined aliases; no placeholders.",
+      "applies_to": [
+        "*"
+      ],
+      "severity": "error"
+    },
+    {
+      "id": "SR-003",
+      "rule": "Teacher attribution must match college_id, course_id, subject_id, semester, academic_year when joining teacher_subjects.",
+      "applies_to": [
+        "teacher_subjects"
+      ],
+      "severity": "error"
+    },
+    {
+      "id": "SR-004",
+      "rule": "Student/parent privacy: never return other students' identifiers or names when scoped to a specific student_id.",
+      "applies_to": [
+        "students",
+        "student_*",
+        "*_results",
+        "assignment_submissions"
+      ],
+      "severity": "error"
+    },
+    {
+      "id": "SR-005",
+      "rule": "Intended internal marks logic: use first two assignments (assignment_number 1,2), first two internal exams (exam_number 1,2), first two model exams (model_number 1,2). Average within each category, convert to percent, scale to 10, sum to 30.",
+      "applies_to": [
+        "assignment_submissions",
+        "internal_exam_results",
+        "model_exam_results"
+      ],
+      "severity": "error"
+    }
+  ],
+  "query_guidelines": [
+    "Return ONLY a single SQL query. Do not include markdown fences, explanations, or comments.",
+    "SQL must be valid PostgreSQL and executable. Always include FROM and fully qualify ambiguous columns with table aliases.",
+    "Use only tables/columns present in this manifest; never invent names.",
+    "Prefer joining via explicit foreign keys listed in relationships.",
+    "When filtering to a single student/parent, always add WHERE <fact_table>.student_id = :user_id (parameter placeholder, not literal).",
+    "For teacher-level analysis, aggregate; avoid exposing individual student identities unless role allows it."
+  ]
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Study Along – EduLens</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body{
+      margin:0; min-height:100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display:flex; align-items:center; justify-content:center;
+      color:#111827;
+    }
+    .wrap{ width:100%; max-width:1000px; padding:24px; }
+    .header{
+      background:#fff; border-radius:18px; padding:18px 20px;
+      display:flex; align-items:center; justify-content:space-between;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      margin-bottom:16px;
+    }
+    .title{ margin:0; font-size:22px; font-weight:800; }
+    .meta{ color:#6b7280; font-size:13px; margin-top:4px; line-height:1.4; }
+    .btn{ border:none; border-radius:12px; padding:10px 14px; font-weight:800; cursor:pointer; }
+    .btn-logout{ background:#ef4444; color:#fff; }
+    .btn-back{ background:#111827; color:#fff; margin-right:10px; }
+    .card{
+      background:#fff; border-radius:18px; padding:18px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+    }
+    .row{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+    select{
+      padding:10px 12px; border-radius:12px; border:1px solid #e5e7eb;
+      min-width:320px; font-weight:700;
+    }
+    .btn-primary{ background:#6366f1; color:#fff; }
+    .tabs{ display:flex; gap:10px; margin-top:16px; }
+    .tab{
+      padding:10px 12px; border-radius:12px;
+      font-weight:900; cursor:pointer;
+      border:1px solid #e5e7eb;
+      background:#f9fafb;
+    }
+    .tab.active{ background:#111827; color:#fff; border-color:#111827; }
+    .box{
+      margin-top:12px;
+      background:#f9fafb; border:1px solid #e5e7eb; border-radius:14px;
+      padding:14px;
+      font-weight:700;
+      min-height:90px;
+      white-space:pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <div class="title">AI – Study along</div>
+        <div class="meta">role: <b>{{ role }}</b> · user: <b>{{ user_id }}</b></div>
+      </div>
+      <div>
+        <button class="btn btn-back" onclick="window.location.href='/dashboard'">Back</button>
+        <button class="btn btn-logout" onclick="window.location.href='/logout'">Logout</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:900; font-size:16px;">Pick a subject and generate 1 study card</div>
+      <div class="row">
+        <label style="font-weight:800; color:#374151;">Select subject:</label>
+        <select id="subject">
+          {% for s in subjects %}
+            <option value="{{ s }}">{{ s }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn btn-primary" id="genBtn">Generate</button>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" id="tabQ">Questions</div>
+        <div class="tab" id="tabA">Answers</div>
+      </div>
+
+      <div class="box" id="content">Choose a subject and click Generate.</div>
+    </div>
+  </div>
+
+<script>
+  const tabQ = document.getElementById('tabQ');
+  const tabA = document.getElementById('tabA');
+  const content = document.getElementById('content');
+  const btn = document.getElementById('genBtn');
+
+  let lastQ = "";
+  let lastA = "";
+
+  function show(which){
+    tabQ.classList.toggle('active', which === 'q');
+    tabA.classList.toggle('active', which === 'a');
+    content.textContent = (which === 'q') ? (lastQ || "No question yet.") : (lastA || "No answer yet.");
+  }
+
+  tabQ.addEventListener('click', () => show('q'));
+  tabA.addEventListener('click', () => show('a'));
+
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    btn.textContent = "Generating...";
+    try {
+      const subject = document.getElementById('subject').value;
+      const res = await fetch('/api/study-card', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({subject})
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed');
+      lastQ = data.question || "";
+      lastA = data.answer || "";
+      show('q');
+    } catch (e) {
+      lastQ = "Error: " + e.message;
+      lastA = "";
+      show('q');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Generate";
+    }
+  });
+</script>
+</body>
+</html>
